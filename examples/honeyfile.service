@@ -1,0 +1,21 @@
+[Unit]
+Description=Honeyfile intrusion detection monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/.honeyfile
+ExecStart=/usr/bin/env honeyfile -c /home/YOUR_USERNAME/.honeyfile/config.toml watch
+Restart=on-failure
+RestartSec=5
+
+# Hardening: the watcher only needs to read decoys and write its own state
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/YOUR_USERNAME/.honeyfile
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

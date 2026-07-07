@@ -1,0 +1,52 @@
+# honeyfile-monitor configuration
+#
+# Copy to config.toml, edit paths, done. Secrets (webhook URL, email
+# password) do NOT go in this file — they come from environment
+# variables or a .env file next to this config:
+#
+#   HONEYFILE_DISCORD_WEBHOOK_URL = Discord webhook URL
+#   HONEYFILE_EMAIL_PASSWORD      = SMTP app password
+
+[monitor]
+# Seconds to suppress duplicate alerts for the same file + event type.
+# Editors like vim/nano fire 3-6 filesystem events per save; without a
+# cooldown one intrusion means six pings.
+cooldown_seconds = 10
+
+# JSON-lines event log (one JSON object per line — SIEM/Splunk/Wazuh friendly)
+log_file = "~/.honeyfile/events.jsonl"
+
+# SQLite database powering `honeyfile events` and `honeyfile dashboard`
+db_file = "~/.honeyfile/events.db"
+
+# Decoy files to watch. `honeyfile deploy` generates any that don't exist
+# as REAL files of the right format (actual xlsx/docx, not renamed text),
+# backdated so they look established. Types: xlsx, docx, csv, txt
+[[honeyfiles]]
+path = "~/Desktop/CreditCards_2026.xlsx"
+type = "xlsx"
+
+[[honeyfiles]]
+path = "~/Documents/passwords_backup.docx"
+type = "docx"
+
+[[honeyfiles]]
+path = "~/.ssh/id_rsa_backup.txt"
+type = "txt"
+
+[alerts.discord]
+enabled = false
+# Ping @everyone on alert (loud — off by default)
+mention_everyone = false
+# Webhook URL comes from HONEYFILE_DISCORD_WEBHOOK_URL env var.
+# You *can* set webhook_url here instead, but env/.env keeps secrets
+# out of version control.
+# webhook_url = ""
+
+[alerts.email]
+enabled = false
+from_addr = "your-email@gmail.com"
+to_addr = "security-alerts@example.com"
+smtp_server = "smtp.gmail.com"
+smtp_port = 587
+# Password comes from HONEYFILE_EMAIL_PASSWORD env var

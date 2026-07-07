@@ -1,0 +1,11 @@
+.env
+config.toml
+*.jsonl
+*.db
+honeyfile-dashboard.html
+dash.html
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
